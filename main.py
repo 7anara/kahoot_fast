@@ -2,6 +2,8 @@ from fastapi import FastAPI
 import uvicorn
 from kahoot.api import(answer_option,auth,game_event,game_session,game_summary,guestions,guestion_state,quiz,user,
                        player_answer,player)
+from kahoot.websocket.router import ws_router
+from kahoot.admin.setup import setup_admin
 
 
 kahoot_app = FastAPI(title='Kahoot')
@@ -16,6 +18,9 @@ kahoot_app.include_router(guestions.question_router)
 kahoot_app.include_router(guestion_state.question_stat_router)
 kahoot_app.include_router(quiz.quiz_router)
 kahoot_app.include_router(auth.auth_router)
+kahoot_app.include_router(ws_router)
+
+setup_admin(kahoot_app)
 
 
 
